@@ -1,0 +1,4 @@
+interface:
+  display_name: "启动 Steam 游戏"
+  short_description: "使用已有 Steam 和兼容环境启动或安装游戏，并核对启动状态"
+  default_prompt: "帮我用现有的 Steam 环境启动游戏。"

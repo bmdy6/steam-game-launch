@@ -1,0 +1,14 @@
+---
+name: steam-game-launch
+description: Launch, install or troubleshoot Steam games on macOS, including Windows-only games using Mac Steam with Proton-ish and Highball. Use for Mac 上玩 Windows 游戏、打开 Steam 游戏、创建游戏启动器.
+---
+
+# Launch a game on Mac
+
+Run scripts relative to this directory. Match the requested title against Steam Library, store AppID and installed files. A recent library cache entry suggests interest, not installation or ownership. Confirm ambiguity before downloading. Never buy, bypass access controls, collect credentials or upload logs. Preserve saves and global settings.
+
+1. Run `scripts/play.sh inspect`. Check live processes and windows before starting. If the game is open, report its actual screen and leave it alone. For other libraries follow Steam's libraryfolders.vdf. Use the configured client for native or Steam-managed installs with `scripts/play.sh steam APP`. For missing native games use the Steam Library install action.
+2. For Windows titles prefer an already working client configuration. If absent, follow the upstream Proton-ish setup linked in README with the user's permission. Select Highball and check inspect again. Never pick a paid fallback. If multiple runners exist, use the configured Steam client or resolve the exact runner before continuing.
+3. When Mac Steam cannot install the Windows build, check Steam console `app_info_print APP` for the public Windows content depot and launch executable. Check free storage. For a single standalone base depot run `scripts/play.sh console APP DEPOT` and enter its printed command in the Steam console. Verify the command before Return. If background control is unavailable, give the user the exact command. Wait for the matching Depot download complete line in Steam/logs/console_log.txt. Directory size alone is unreliable. Stop on license errors. Use managed installation for multi-depot, protected or anti-cheat titles.
+4. Run `scripts/play.sh check APP DEPOT EXE`, then `scripts/play.sh play APP DEPOT EXE` in a long-lived shell. For a verified existing local copy of that Steam game use `scripts/play.sh local APP "/absolute/game folder" Game.exe`. Use the official top-level executable. Never run unknown downloads. Keep one prefix per AppID. For repeat use run `scripts/shortcut.sh APP DEPOT EXE "Title"` and open the resulting app when the game is closed.
+5. Check the actual game window, including child processes. Distinguish a request, dependency dialog, menu and playable session. If prompted for Visual C++, use the game's bundled matching redistributable within that prefix, leaving license decisions to the user. For failures inspect steamapps/compatdata/APP/protonish-run.log and the game's own logs locally. Do not change global graphics settings or delete a prefix. Report evidence and the next specific blocker. No hardware score gate.
